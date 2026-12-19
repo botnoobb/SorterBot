@@ -27,8 +27,8 @@ const SECOND_ORDER_LESSON := (
 		+ "в ветвях условия, поправьте их там."
 )
 # Габариты проекции рамы, конвейеров и робота с коробкой.
-const FIELD_PROJECTION_SIZE := Vector2(10.1, 5.0)
-const FIELD_PROJECTION_CENTER_X_OFFSET := -0.51
+const FIELD_PROJECTION_SIZE := Vector2(10.1, 6.06)
+const FIELD_PROJECTION_CENTER_OFFSET := Vector2(-0.51, 0.64)
 const FIELD_FRAME_MARGIN := 8.0
 const FIELD_MAX_ZOOM := 2.0
 const FIELD_ZOOM_STEP := 1.125
@@ -345,9 +345,9 @@ func _frame_field() -> void:
 
 	var offset := area.get_center() - field_rect.size * 0.5 + _field_pan
 	_camera.size = field_rect.size.y * units_per_pixel
-	# Входной конвейер удлиняет кадр влево. Центр клеток остаётся опорой зума.
-	_camera.h_offset = FIELD_PROJECTION_CENTER_X_OFFSET / _field_zoom - offset.x * units_per_pixel
-	_camera.v_offset = offset.y * units_per_pixel
+	# Учитываем конвейер слева и стенку сверху. Центр клеток остаётся опорой зума.
+	_camera.h_offset = FIELD_PROJECTION_CENTER_OFFSET.x / _field_zoom - offset.x * units_per_pixel
+	_camera.v_offset = FIELD_PROJECTION_CENTER_OFFSET.y / _field_zoom + offset.y * units_per_pixel
 
 
 func _field_units_per_pixel(area_size: Vector2) -> float:

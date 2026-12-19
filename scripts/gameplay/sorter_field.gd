@@ -53,7 +53,6 @@ func _ready() -> void:
 			if Vector2i(x, y) not in zone_cells:
 				_add_floor_tile(self, FLOOR_TILE, Vector3(x, 0, y))
 
-	_box(Vector3(CARGO_CELL.x, 0, CARGO_CELL.y), Vector3(0.9, 0.04, 0.9), Color(0.3, 0.5, 0.9))
 	for color_name: String in _zones_by_color:
 		var zone := Node3D.new()
 		add_child(zone)
@@ -196,16 +195,3 @@ func _add_label(parent: Node3D, text: String, location: Vector3) -> void:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 32
 	parent.add_child(label)
-
-
-func _box(location: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
-	var instance := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = dimensions
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	mesh.material = material
-	instance.mesh = mesh
-	instance.position = location
-	add_child(instance)
-	return instance
