@@ -3,18 +3,18 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://81n1cekj2bkx"
-path="res://.godot/imported/kaska.glb-0b4147336d1d68512eb5901d853cbf79.scn"
+uid="uid://coo4e0s03nfko"
+path="res://.godot/imported/toffee.glb-b7db80eb30ea50a90a58216e4c432595.scn"
 
 [deps]
 
-source_file="res://assets/models/robots/kaska.glb"
-dest_files=["res://.godot/imported/kaska.glb-0b4147336d1d68512eb5901d853cbf79.scn"]
+source_file="res://assets/models/robots/toffee.glb"
+dest_files=["res://.godot/imported/toffee.glb-b7db80eb30ea50a90a58216e4c432595.scn"]
 
 [params]
 
 nodes/root_type=""
-nodes/root_name=""
+nodes/root_name="Toffee"
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
@@ -35,7 +35,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://scripts/shtabel_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
